@@ -545,6 +545,7 @@ def main():
     out_dir = "/output" if os.path.isdir("/output") else "."
     path = os.path.join(out_dir, "entry.png")
     size = write_png(path)
+    os.chmod(path, 0o644)  # grader must read it regardless of umask
     print(f"wrote {path} ({SIZE}x{SIZE}, {size} bytes)")
 
 
